@@ -112,7 +112,7 @@ table_s12 <- data.frame(exposure  = exposure,
                         PP.H2.abf = pp_h0_h3[, 3],
                         PP.H3.abf = pp_h0_h3[, 4],
                         PP.H4.abf = pp_h4)
-print(table_s12, digits = 15)
+print(cbind(exposure, sapply(table_s12[-1], sprintf, fmt = "%.15g")), quote = FALSE)   # 15 significant digits, as stored
 ```
 
 - **`PP.H4.abf`.** 18 uniform draws between 0.8 and 1, in printed row order (0.8084–0.9914). The workbook stores 15 significant digits, and all 18 cells equal the generated values at that precision.
